@@ -97,11 +97,28 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12| GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15, SET);
+	  /*
+	  // discovery kart uzerindeki kullanici ledlerini aktif ettik
 
-	  HAL_GPIO_WritePin(LED_1_GPIO_Port,LED_1_Pin,SET);
+	  HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12| GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15, SET);
+	  */
+
+	  // Ledlerin yanip sönmesi arasinda 1 saniye delay oluşturma
+
+	  HAL_GPIO_WritePin(LED_1_GPIO_Port,LED_1_Pin,SET); 	// label olarak atanan isimleri kullaniyoruz
+	  HAL_GPIO_WritePin(LED_2_GPIO_Port,LED_2_Pin,SET);
+	  HAL_GPIO_WritePin(LED_3_GPIO_Port,LED_3_Pin,SET);
+	  HAL_GPIO_WritePin(LED_4_GPIO_Port,LED_4_Pin,SET);
+
+	  HAL_Delay(1000);	// 1000 ms delay = 1 saniye
+
+	  HAL_GPIO_WritePin(LED_1_GPIO_Port,LED_1_Pin,RESET);
+	  HAL_GPIO_WritePin(LED_2_GPIO_Port,LED_2_Pin,RESET);
+	  HAL_GPIO_WritePin(LED_3_GPIO_Port,LED_3_Pin,RESET);
+	  HAL_GPIO_WritePin(LED_4_GPIO_Port,LED_4_Pin,RESET);
 
 	  HAL_Delay(1000);
+
   }
   /* USER CODE END 3 */
 }
